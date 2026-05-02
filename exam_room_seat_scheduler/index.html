@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>考试座位安排系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>考试座位安排系统</h1>
+            <p>智能排座，同班不相邻，同科均匀分布</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>输入设置</h2>
+                
+                <div class="form-group">
+                    <label for="students">学生名单 (每行一个，格式：姓名,班级,科目)</label>
+                    <textarea id="students" rows="10" placeholder="张三,高一(1)班,数学&#10;李四,高一(1)班,数学&#10;王五,高一(2)班,数学"></textarea>
+                </div>
+
+                <div class="classrooms-section">
+                    <h3>教室信息</h3>
+                    <div id="classrooms-container">
+                        <div class="classroom-item">
+                            <input type="text" class="classroom-name" placeholder="教室名称" value="第一考场">
+                            <input type="number" class="classroom-rows" placeholder="行数" min="1" value="8">
+                            <input type="number" class="classroom-cols" placeholder="列数" min="1" value="8">
+                            <button class="btn-remove-classroom" disabled>删除</button>
+                        </div>
+                    </div>
+                    <button id="btn-add-classroom" class="btn-secondary">添加教室</button>
+                </div>
+
+                <button id="btn-generate" class="btn-primary">开始排座</button>
+                <button id="btn-load-example" class="btn-secondary">加载正常示例</button>
+                <button id="btn-load-insufficient" class="btn-secondary btn-warning">加载容量不足示例</button>
+            </section>
+
+            <section class="result-section">
+                <h2>排座结果</h2>
+                
+                <div class="stats-container" id="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-label">总学生数:</span>
+                        <span class="stat-value" id="stat-total-students">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">总座位数:</span>
+                        <span class="stat-value" id="stat-total-capacity">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">已安排:</span>
+                        <span class="stat-value" id="stat-assigned">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">未安排:</span>
+                        <span class="stat-value" id="stat-unassigned">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">冲突数:</span>
+                        <span class="stat-value" id="stat-conflicts">0</span>
+                    </div>
+                </div>
+
+                <div id="capacity-warning" class="hidden">
+                    <div class="warning-box">
+                        <h3>⚠️ 容量不足警告</h3>
+                        <p id="capacity-warning-text"></p>
+                    </div>
+                </div>
+
+                <div id="validation-report-section" class="hidden">
+                    <div class="validation-report-box">
+                        <h3>📋 规则检查验证报告</h3>
+                        
+                        <div id="conflicts-details-section" class="hidden">
+                            <h4>🔴 同班相邻冲突明细</h4>
+                            <div id="conflicts-details-list" class="details-list"></div>
+                        </div>
+
+                        <div id="no-conflicts-section" class="hidden">
+                            <div class="success-message">
+                                ✅ 未发现同班相邻冲突，排座符合规则！
+                            </div>
+                        </div>
+
+                        <div id="subject-distribution-section">
+                            <h4>📊 科目分布统计</h4>
+                            <div id="subject-distribution-content"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="classroom-results"></div>
+
+                <div id="unassigned-section" class="hidden">
+                    <div class="unassigned-box">
+                        <h3>📋 未安排学生名单</h3>
+                        <p class="unassigned-summary" id="unassigned-summary"></p>
+                        <div id="unassigned-list" class="unassigned-list-grid"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 考试座位安排系统</p>
+        </footer>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/algorithm.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
